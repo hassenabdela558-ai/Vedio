@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Video Channel</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #ef4444;
+            --accent-hover: #dc2626;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 50px;
+        }
+        header {
+            background-color: var(--card-bg);
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-dot {
+            width: 34px;
+            height: 34px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .brand h1 {
+            font-size: 1.2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .player-box {
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+        }
+        .player-box iframe, .player-box video {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-info {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+        .video-info h2 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+        .video-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .add-section {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+        .add-section h3 {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 0.95rem;
+        }
+        button {
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        button:hover {
+            background: var(--accent-hover);
+        }
+        .grid-title {
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #334155;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+        }
+        .thumb {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #334155;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 12px;
+        }
+        .card-body h4 {
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .card-body span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo-dot">▶</div>
+        <h1 id="channelName" contenteditable="true" title="Tap to edit channel name">My Video Channel</h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="player-box" id="mainPlayer">
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+    </div>
+
+    <div class="video-info">
+        <h2 id="currentTitle">Welcome to My Channel!</h2>
+        <p id="currentDesc">Select a video below or add a new YouTube video link.</p>
+    </div>
+
+    <div class="add-section">
+        <h3>+ Add New Video (YouTube Link)</h3>
+        <div class="form-group">
+            <input type="text" id="vidTitle" placeholder="Video title">
+            <input type="text" id="vidUrl" placeholder="Paste YouTube video link here">
+            <button onclick="addVideo()">Publish Video</button>
+        </div>
+    </div>
+
+    <h3 class="grid-title">Videos</h3>
+    <div class="video-grid" id="videoGrid"></div>
+</div>
+
+<script>
+    let videos = JSON.parse(localStorage.getItem('myChannelVideos')) || [
+        {
+            title: "Sample Video",
+            id: "dQw4w9WgXcQ",
+            desc: "Published on my personal video site"
+        }
+    ];
+
+    function extractYouTubeID(url) {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    function renderVideos() {
+        const grid = document.getElementById('videoGrid');
+        grid.innerHTML = '';
+        videos.forEach((vid) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => playVideo(vid);
+            card.innerHTML = `
+                <img class="thumb" src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}">
+                <div class="card-body">
+                    <h4>${vid.title}</h4>
+                    <span>Tap to play</span>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function playVideo(vid) {
+        document.getElementById('mainPlayer').innerHTML = 
+            `<iframe src="https://www.youtube.com/embed/${vid.id}?autoplay=1" allowfullscreen></iframe>`;
+        document.getElementById('currentTitle').innerText = vid.title;
+        document.getElementById('currentDesc').innerText = vid.desc;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addVideo() {
+        const title = document.getElementById('vidTitle').value.trim();
+        const url = document.getElementById('vidUrl').value.trim();
+        const vidId = extractYouTubeID(url);
+
+        if (!title || !vidId) {
+            alert("Please enter a valid title and YouTube link.");
+            return;
+        }
+
+        const newVid = {
+            title: title,
+            id: vidId,
+            desc: "Published by channel owner"
+        };
+
+        videos.unshift(newVid);
+        localStorage.setItem('myChannelVideos', JSON.stringify(videos));
+        renderVideos();
+        playVideo(newVid);
+
+        document.getElementById('vidTitle').value = '';
+        document.getElementById('vidUrl').value = '';
+    }
+
+    const channelEl = document.getElementById('channelName');
+    if (localStorage.getItem('savedChannelName')) {
+        channelEl.innerText = localStorage.getItem('savedChannelName');
+    }
+    channelEl.addEventListener('input', () => {
+        localStorage.setItem('savedChannelName', channelEl.innerText);
+    });
+
+    renderVideos();
+</script>
+
+</body>
+</html>
