@@ -1,275 +1,458 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Video Channel</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent: #ef4444;
-            --accent-hover: #dc2626;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding-bottom: 50px;
-        }
-        header {
-            background-color: var(--card-bg);
-            padding: 18px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #334155;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .logo-dot {
-            width: 34px;
-            height: 34px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 16px;
-        }
-        .brand h1 {
-            font-size: 1.2rem;
-        }
-        .container {
-            max-width: 900px;
-            margin: 20px auto;
-            padding: 0 15px;
-        }
-        .player-box {
-            background: #000;
-            border-radius: 12px;
-            overflow: hidden;
-            aspect-ratio: 16 / 9;
-            margin-bottom: 15px;
-            border: 1px solid #334155;
-        }
-        .player-box iframe, .player-box video {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        .video-info {
-            background: var(--card-bg);
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-        }
-        .video-info h2 {
-            font-size: 1.25rem;
-            margin-bottom: 6px;
-        }
-        .video-info p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-        .add-section {
-            background: var(--card-bg);
-            padding: 18px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            border: 1px solid #334155;
-        }
-        .add-section h3 {
-            margin-bottom: 12px;
-            font-size: 1.05rem;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        input {
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background: #0f172a;
-            color: white;
-            font-size: 0.95rem;
-        }
-        button {
-            padding: 12px 18px;
-            border-radius: 8px;
-            border: none;
-            background: var(--accent);
-            color: white;
-            font-weight: bold;
-            font-size: 0.95rem;
-            cursor: pointer;
-        }
-        button:hover {
-            background: var(--accent-hover);
-        }
-        .grid-title {
-            margin-bottom: 15px;
-            font-size: 1.15rem;
-        }
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-        }
-        .card {
-            background: var(--card-bg);
-            border-radius: 10px;
-            overflow: hidden;
-            cursor: pointer;
-            border: 1px solid #334155;
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-3px);
-        }
-        .thumb {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #334155;
-            object-fit: cover;
-        }
-        .card-body {
-            padding: 12px;
-        }
-        .card-body h4 {
-            font-size: 1rem;
-            margin-bottom: 4px;
-        }
-        .card-body span {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የእኔ ቪዲዮ ገጽ - የራስዎ የቪዲዮ መድረክ</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --card-dark: #151e32;
+      --card-inner: #0f172a;
+      --gold: #f59e0b;
+      --gold-hover: #d97706;
+      --text-light: #f8fafc;
+      --text-dim: #94a3b8;
+      --border-color: #26324d;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: 16px;
+      padding-bottom: 60px;
+    }
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      padding-bottom: 2px;
+    }
+    .page-title:focus {
+      border-bottom-color: var(--gold);
+    }
+    .edit-icon {
+      color: var(--text-dim);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    /* Add Button & Search */
+    .btn-gold {
+      background-color: var(--gold);
+      color: #0b1120;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+    }
+    .search-box {
+      margin: 16px 0 20px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background-color: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 16px 12px 40px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+    }
+    /* Modal Form */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      gap: 12px;
+    }
+    .modal-card h3 {
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .modal-card input, .modal-card textarea {
+      width: 100%;
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 11px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    .file-pick {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      color: var(--gold);
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    /* Video Card */
+    .video-card {
+      background-color: var(--card-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .hero-screen {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      padding: 28px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .play-badge {
+      width: 54px;
+      height: 38px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .hero-screen h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .hero-screen p {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .media-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: block;
+      border: none;
+    }
+    .card-body {
+      padding: 18px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .tag-pill {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .status-dot {
+      color: var(--gold);
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 14px;
+    }
+    .action-group {
+      display: flex;
+      gap: 8px;
+    }
+    .pill-btn {
+      background: var(--card-inner);
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .link-gold {
+      color: var(--gold);
+      background: none;
+      border: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-
-<header>
-    <div class="brand">
-        <div class="logo-dot">▶</div>
-        <h1 id="channelName" contenteditable="true" title="Tap to edit channel name">My Video Channel</h1>
-    </div>
-</header>
-
-<div class="container">
-    <div class="player-box" id="mainPlayer">
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="logo-box">▶</div>
+      <div id="pageTitle" class="page-title" contenteditable="true">የእኔ ቪዲዮ ገጽ</div>
+      <span class="edit-icon" onclick="document.getElementById('pageTitle').focus()">✎</span>
     </div>
 
-    <div class="video-info">
-        <h2 id="currentTitle">Welcome to My Channel!</h2>
-        <p id="currentDesc">Select a video below or add a new YouTube video link.</p>
+    <button class="btn-gold" onclick="openModal()">+ ቪዲዮ ጨምር</button>
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="ቪዲዮ ይፈልጉ..." oninput="renderVideos()">
     </div>
 
-    <div class="add-section">
-        <h3>+ Add New Video (YouTube Link)</h3>
-        <div class="form-group">
-            <input type="text" id="vidTitle" placeholder="Video title">
-            <input type="text" id="vidUrl" placeholder="Paste YouTube video link here">
-            <button onclick="addVideo()">Publish Video</button>
-        </div>
+    <div id="feedContainer"></div>
+  </div>
+
+  <!-- Add Video Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal-card">
+      <h3>+ አዲስ ቪዲዮ ጫን</h3>
+      <input type="text" id="inCategory" placeholder="ምድብ (ለምሳሌ፦ ተከታታይ ታሪኮች)">
+      <input type="text" id="inTitle" placeholder="የቪዲዮ ርዕስ በአማርኛ...">
+      <textarea id="inDesc" rows="2" placeholder="አጭር መግለጫ..."></textarea>
+      <input type="text" id="inYoutube" placeholder="የYouTube ሊንክ ያስገቡ...">
+      <label class="file-pick" for="inFile">📱 ወይም ከስልክዎ ቪዲዮ ይምረጡ</label>
+      <input type="file" id="inFile" accept="video/*" style="display:none" onchange="handleFileSelect(event)">
+      <div id="fileStatus" style="font-size:0.82rem; color:#f59e0b;"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+        <button class="pill-btn" onclick="closeModal()">ዝጋ</button>
+        <button class="btn-gold" onclick="saveVideo()">አስቀምጥ</button>
+      </div>
     </div>
+  </div>
 
-    <h3 class="grid-title">Videos</h3>
-    <div class="video-grid" id="videoGrid"></div>
-</div>
+  <script>
+    let selectedBlobUrl = "";
+    let selectedFileName = "";
 
-<script>
-    let videos = JSON.parse(localStorage.getItem('myChannelVideos')) || [
-        {
-            title: "Sample Video",
-            id: "dQw4w9WgXcQ",
-            desc: "Published on my personal video site"
-        }
+    const defaultPosts = [
+      {
+        id: 1,
+        category: "ተከታታይ ታሪኮች",
+        status: "● የናሙና ቅድመ-እይታ",
+        title: "የጥንት ታሪክ እና ጥበብ - ክፍል 1",
+        desc: "በዚህ ቪዲዮ ስለ ታሪካዊ ቅርሶች እና አስደናቂ ትረካዎች በጥልቀት እንመለከታለን። የራስዎን ቪዲዮ ለመጨመር ከላይ ያለውን «+ ቪዲዮ ጨምር» ቁልፍ ይጫኑ።",
+        likes: 48,
+        type: "sample",
+        src: ""
+      }
     ];
 
-    function extractYouTubeID(url) {
-        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
-        const match = url.match(regExp);
-        return (match && match[2].length === 11) ? match[2] : null;
+    let posts = JSON.parse(localStorage.getItem('amharicVideoPosts')) || defaultPosts;
+
+    function openModal() {
+      document.getElementById('addModal').classList.add('active');
+    }
+    function closeModal() {
+      document.getElementById('addModal').classList.remove('active');
+      selectedBlobUrl = "";
+      selectedFileName = "";
+      document.getElementById('fileStatus').textContent = "";
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      selectedBlobUrl = URL.createObjectURL(file);
+      selectedFileName = file.name;
+      document.getElementById('fileStatus').textContent = "ተመርጧል፦ " + file.name;
+    }
+
+    function extractYouTubeId(url) {
+      const m = url.trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      if (m) return m[1];
+      if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return url.trim();
+      return "";
+    }
+
+    function saveVideo() {
+      const category = document.getElementById('inCategory').value.trim() || "አዲስ ቪዲዮ";
+      const title = document.getElementById('inTitle').value.trim() || selectedFileName || "ያልተሰየመ ቪዲዮ";
+      const desc = document.getElementById('inDesc').value.trim() || "በቻናሉ ባለቤት የቀረበ ቪዲዮ።";
+      const ytRaw = document.getElementById('inYoutube').value.trim();
+      const ytId = extractYouTubeId(ytRaw);
+
+      if (!ytId && !selectedBlobUrl) {
+        alert("እባክዎ የYouTube ሊንክ ያስገቡ ወይም ከስልክዎ ቪዲዮ ይምረጡ!");
+        return;
+      }
+
+      const newPost = {
+        id: Date.now(),
+        category,
+        status: ytId ? "● YouTube ቪዲዮ" : "● ከስልክ የተመረጠ",
+        title,
+        desc,
+        likes: 1,
+        type: ytId ? "youtube" : "local",
+        src: ytId ? "https://www.youtube.com/embed/" + ytId : selectedBlobUrl
+      };
+
+      posts.unshift(newPost);
+      if (ytId) {
+        const persistable = posts.filter(p => p.type !== 'local');
+        localStorage.setItem('amharicVideoPosts', JSON.stringify(persistable));
+      }
+
+      document.getElementById('inCategory').value = "";
+      document.getElementById('inTitle').value = "";
+      document.getElementById('inDesc').value = "";
+      document.getElementById('inYoutube').value = "";
+      closeModal();
+      renderVideos();
+    }
+
+    function likePost(id) {
+      const item = posts.find(p => p.id === id);
+      if (item) {
+        item.likes += 1;
+        renderVideos();
+      }
+    }
+
+    function sharePost(title) {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(url);
+        alert("የገጹ ሊንክ ተቀድቷል (Copied)!");
+      }
     }
 
     function renderVideos() {
-        const grid = document.getElementById('videoGrid');
-        grid.innerHTML = '';
-        videos.forEach((vid) => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.onclick = () => playVideo(vid);
-            card.innerHTML = `
-                <img class="thumb" src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" alt="${vid.title}">
-                <div class="card-body">
-                    <h4>${vid.title}</h4>
-                    <span>Tap to play</span>
-                </div>
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const container = document.getElementById('feedContainer');
+      container.innerHTML = "";
+
+      posts
+        .filter(p => p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query))
+        .forEach(post => {
+          const card = document.createElement('div');
+          card.className = 'video-card';
+
+          let topSection = "";
+          if (post.type === "sample") {
+            topSection = `
+              <div class="hero-screen">
+                <div class="play-badge">▶</div>
+                <h2>${post.title}</h2>
+                <p>ይህ የናሙና ቪዲዮ ነው። የራስዎን ቪዲዮ ከስልክዎ መርጠው ወይም የYouTube ሊንክ አስገብተው በቀጥታ እዚህ ማጫወት ይችላሉ!</p>
+                <button class="btn-gold" onclick="openModal()">+ የራስዎን ቪዲዮ አሁን ይጫኑ</button>
+              </div>
             `;
-            grid.appendChild(card);
+          } else if (post.type === "youtube") {
+            topSection = `<iframe class="media-frame" src="${post.src}" allowfullscreen></iframe>`;
+          } else {
+            topSection = `<video class="media-frame" src="${post.src}" controls playsinline></video>`;
+          }
+
+          card.innerHTML = `
+            ${topSection}
+            <div class="card-body">
+              <div class="meta-row">
+                <span class="tag-pill">${post.category}</span>
+                <span class="status-dot">${post.status}</span>
+              </div>
+              <div class="card-title">${post.title}</div>
+              <div class="card-desc">${post.desc}</div>
+              <div class="card-footer">
+                <div class="action-group">
+                  <button class="pill-btn" onclick="likePost(${post.id})">♡ ${post.likes}</button>
+                  <button class="pill-btn" onclick="sharePost('${post.title.replace(/'/g, "")}')">🔗 አጋራ</button>
+                </div>
+                <button class="link-gold" onclick="openModal()">+ አዲስ ቪዲዮ ጫን</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
         });
     }
 
-    function playVideo(vid) {
-        document.getElementById('mainPlayer').innerHTML = 
-            `<iframe src="https://www.youtube.com/embed/${vid.id}?autoplay=1" allowfullscreen></iframe>`;
-        document.getElementById('currentTitle').innerText = vid.title;
-        document.getElementById('currentDesc').innerText = vid.desc;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    const titleEl = document.getElementById('pageTitle');
+    if (localStorage.getItem('myAmharicPageTitle')) {
+      titleEl.innerText = localStorage.getItem('myAmharicPageTitle');
     }
-
-    function addVideo() {
-        const title = document.getElementById('vidTitle').value.trim();
-        const url = document.getElementById('vidUrl').value.trim();
-        const vidId = extractYouTubeID(url);
-
-        if (!title || !vidId) {
-            alert("Please enter a valid title and YouTube link.");
-            return;
-        }
-
-        const newVid = {
-            title: title,
-            id: vidId,
-            desc: "Published by channel owner"
-        };
-
-        videos.unshift(newVid);
-        localStorage.setItem('myChannelVideos', JSON.stringify(videos));
-        renderVideos();
-        playVideo(newVid);
-
-        document.getElementById('vidTitle').value = '';
-        document.getElementById('vidUrl').value = '';
-    }
-
-    const channelEl = document.getElementById('channelName');
-    if (localStorage.getItem('savedChannelName')) {
-        channelEl.innerText = localStorage.getItem('savedChannelName');
-    }
-    channelEl.addEventListener('input', () => {
-        localStorage.setItem('savedChannelName', channelEl.innerText);
+    titleEl.addEventListener('input', () => {
+      localStorage.setItem('myAmharicPageTitle', titleEl.innerText);
     });
 
     renderVideos();
-</script>
-
+  </script>
 </body>
 </html>
+
