@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>የእኔ ቪዲዮ ገጽ</title>
+  <title>የእኔ ቪዲዮ ገጽ - የራስዎ የቪዲዮ መድረክ</title>
   <style>
+    :root {
+      --bg: #0b111e;
+      --card: #151f32;
+      --card-inner: #1c2a42;
+      --gold: #f59e0b;
+      --gold-hover: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #243552;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,23 +23,21 @@
     }
 
     body {
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-family: Arial, Helvetica, sans-serif;
-      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-bottom: 60px;
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
     header {
-      background-color: #1e293b;
-      padding: 16px;
-      border-radius: 10px;
-      margin-bottom: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(21, 31, 50, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -36,139 +45,223 @@
       justify-content: space-between;
     }
 
-    h1 {
-      font-size: 1.3rem;
-      color: #f8fafc;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+      color: #0b111e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border: 2px solid #22c55e;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
     }
 
     button {
-      background-color: #ef4444;
-      color: #ffffff;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: bold;
       cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      transition: 0.2s ease;
     }
 
-    button.secondary {
-      background-color: #334155;
-      color: #f8fafc;
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+      color: #0b111e;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 18px auto;
+      padding: 0 14px;
     }
 
     .search-box {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background-color: #1e293b;
-      color: #f8fafc;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
       font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-
-    .player-box {
-      background-color: #1e293b;
-      padding: 14px;
-      border-radius: 10px;
       margin-bottom: 20px;
     }
 
-    .player-area {
+    .player-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .player-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #020617;
-      border-radius: 8px;
+      background: #05070a;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      position: relative;
     }
 
-    .player-area iframe,
-    .player-area video {
+    .player-frame iframe,
+    .player-frame video {
       width: 100%;
       height: 100%;
       border: none;
     }
 
-    .ext-msg {
+    .external-box {
       text-align: center;
-      padding: 16px;
+      padding: 24px;
     }
 
-    .ext-msg a {
-      display: inline-block;
-      margin-top: 10px;
-      background-color: #ef4444;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-weight: bold;
+    .external-box p {
+      color: var(--muted);
+      margin: 8px 0 16px;
+      font-size: 0.92rem;
     }
 
-    .video-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+    .external-box .icon-circle {
+      width: 48px;
+      height: 48px;
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--gold);
+      font-size: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .video-card {
-      background-color: #1e293b;
-      border-radius: 10px;
-      padding: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .tag {
-      display: inline-block;
-      background-color: #334155;
-      color: #fbbf24;
-      font-size: 0.78rem;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .video-title {
-      font-size: 1rem;
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-
-    .video-desc {
-      font-size: 0.86rem;
-      color: #cbd5e1;
-    }
-
-    .card-btns {
+    .badge-row {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
     }
 
-    .card-btns a {
-      text-decoration: none;
-      background-color: #334155;
-      color: #f8fafc;
-      padding: 7px 11px;
-      border-radius: 7px;
-      font-size: 0.84rem;
-      font-weight: bold;
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--gold-hover);
     }
 
-    .modal-bg {
+    .meta-tag {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .video-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .video-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-action-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -176,175 +269,208 @@
       z-index: 100;
     }
 
-    .modal-bg.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .modal-box {
-      background-color: #1e293b;
-      padding: 18px;
-      border-radius: 10px;
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
       width: 100%;
       max-width: 440px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal-box h2 {
-      font-size: 1.1rem;
-      color: #f8fafc;
-    }
+    .modal h3 { color: #ffffff; font-size: 1.2rem; }
 
-    .modal-box input,
-    .modal-box textarea,
-    .modal-box select {
+    .modal input,
+    .modal textarea,
+    .modal select {
       width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background-color: #0f172a;
-      color: #f8fafc;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
       font-size: 0.92rem;
     }
 
-    .gallery-box {
-      background-color: #0f172a;
-      border: 1px dashed #64748b;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+    .file-box {
+      border: 1.5px dashed var(--gold);
+      background: rgba(245, 158, 11, 0.05);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
     }
 
-    .modal-actions {
+    .file-input-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-status {
+      margin-top: 8px;
+      color: var(--gold-hover);
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+
+    .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>የእኔ ቪዲዮ ገጽ</h1>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button onclick="openModal()">+ ቪዲዮ ጨምር</button>
-        <button class="secondary" onclick="copyList()">ዝርዝር ቅዳ</button>
-      </div>
-    </header>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">▶</div>
+      <div class="brand-title">የእኔ ቪዲዮ ገጽ 📝</div>
+    </div>
+    <div class="actions">
+      <button class="btn-gold" onclick="openModal()">+ ቪዲዮ ጨምር</button>
+      <button class="btn-ghost" onclick="exportData()">ዝርዝር ቅዳ</button>
+    </div>
+  </header>
 
+  <main class="container">
     <input
       type="text"
-      id="searchBox"
+      id="searchInput"
       class="search-box"
       placeholder="ቪዲዮ ይፈልጉ (ጋለሪ, YouTube, TikTok, Telegram, Facebook, X)..."
-      oninput="renderList()"
+      oninput="renderVideos()"
     />
 
-    <div class="player-box">
-      <div class="player-area" id="playerArea">
-        <p style="color: #94a3b8; padding: 14px; text-align: center;">
-          ቪዲዮ ለማጫወት ከታች ካሉት አንዱን ይንኩ
-        </p>
+    <section class="player-panel">
+      <div class="player-frame" id="playerFrame">
+        <div class="external-box">
+          <div class="icon-circle">▶</div>
+          <h4 style="color: var(--gold-hover); font-weight: 700; margin-bottom: 4px;">የጥንት ታሪክ እና ጥበብ - ክፍል 1</h4>
+          <p>ይህ የናሙና ቪዲዮ ነው። የራስዎን ቪዲዮ ከስልክዎ መርጠው ወይም የYouTube ሊንክ አስገብተው በቀጥታ እዚህ ማጫወት ይችላሉ!</p>
+          <button class="btn-gold" onclick="openModal()">+ የራስዎን ቪዲዮ አሁን ይጫኑ</button>
+        </div>
       </div>
-      <div id="nowTitle" style="font-weight: bold;"></div>
-      <div id="nowDesc" style="font-size: 0.88rem; color: #cbd5e1;"></div>
-    </div>
+      <div id="nowPlayingTitle" style="font-weight: 700; font-size: 1.1rem; color: #ffffff;"></div>
+      <div id="nowPlayingDesc" style="color: var(--muted); font-size: 0.88rem; margin-top: 4px;"></div>
+    </section>
 
-    <div class="video-list" id="videoList"></div>
-  </div>
+    <div class="grid" id="videoGrid"></div>
+  </main>
 
-  <div class="modal-bg" id="modalBg">
-    <div class="modal-box">
-      <h2>+ አዲስ ቪዲዮ ጨምር</h2>
-      <input type="text" id="titleInput" placeholder="የቪዲዮ ርዕስ" />
-      <select id="platformInput">
-        <option value="Auto">በራስ-ሰር ይለይ</option>
-        <option value="ጋለሪ">ጋለሪ</option>
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>+ አዲስ ቪዲዮ ጨምር</h3>
+      <input type="text" id="vidTitle" placeholder="የቪዲዮ ርዕስ (ግዴታ)" />
+      
+      <select id="vidPlatform">
+        <option value="Auto">ፕላትፎርም (በራስ-ሰር ይለይ)</option>
+        <option value="ጋለሪ">ጋለሪ (ከስልክ ፋይል)</option>
         <option value="YouTube">YouTube</option>
         <option value="TikTok">TikTok</option>
         <option value="Telegram">Telegram</option>
         <option value="Facebook">Facebook</option>
-        <option value="X">X</option>
-        <option value="ሌላ">ሌላ</option>
+        <option value="X">X (Twitter)</option>
+        <option value="ሌላ / MP4">ሌላ / MP4</option>
       </select>
-      <input type="url" id="urlInput" placeholder="ሊንክ (YouTube, TikTok, Telegram, Facebook, X, .mp4)" />
+      
+      <input type="url" id="vidUrl" placeholder="ሊንክ ያስገቡ (YouTube, TikTok, Telegram, Facebook, X, .mp4)" />
 
-      <div class="gallery-box">
-        <div style="margin-bottom: 6px;">ከስልክ ጋለሪ ቪዲዮ ይምረጡ፦</div>
-        <input type="file" id="fileInput" accept="video/*" onchange="onFilePicked(event)" />
-        <div id="fileLabel" style="margin-top: 6px; color: #fbbf24;">ፋይል አልተመረጠም</div>
+      <div class="file-box">
+        <div style="font-weight: 600; color: var(--gold-hover); font-size: 0.85rem; margin-bottom: 4px;">ከስልክ ጋለሪ ቪዲዮ ለመጫን፦</div>
+        <div class="file-input-wrapper">
+          <button class="btn-ghost" style="padding: 6px 12px; font-size: 0.8rem;">ፋይል ይምረጡ</button>
+          <input type="file" id="vidFile" accept="video/*" onchange="handleFileSelect(event)" />
+        </div>
+        <div class="file-status" id="fileStatus">ምንም ፋይል አልተመረጠም</div>
       </div>
 
-      <textarea id="descInput" rows="2" placeholder="መግለጫ (አማራጭ)"></textarea>
-
-      <div class="modal-actions">
-        <button class="secondary" onclick="closeModal()">ሰርዝ</button>
-        <button onclick="addVideo()">አስቀምጥ</button>
+      <textarea id="vidDesc" rows="2" placeholder="አጭር መግለጫ (አማራጭ)"></textarea>
+      
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal()">ሰርዝ</button>
+        <button class="btn-gold" onclick="saveVideo()">አስቀምጥ</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "classic_video_page_v1";
-    const tempGalleryUrls = {};
-    let pickedUrl = "";
-    let pickedName = "";
+    const STORAGE_KEY = "gold_dark_amharic_hub_v1";
+    const sessionGalleryUrls = {};
 
-    const starterVideos = [
+    let pickedBlobUrl = "";
+    let pickedFileName = "";
+
+    const defaultVideos = [
       {
-        id: "v-1",
-        title: "የናሙና ቪዲዮ",
+        id: "sample-1",
+        title: "የጥንት ታሪክ እና ጥበብ - ክፍል 1",
         platform: "YouTube",
         url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-        desc: "ከጋለሪ መምረጥ ወይም የYouTube, TikTok, Telegram, Facebook, X ሊንክ ማስገባት ይችላሉ።"
+        desc: "ይህ የናሙና ቪዲዮ ነው። የራስዎን ቪዲዮ ከስልክዎ መርጠው ወይም የYouTube ሊንክ አስገብተው በቀጥታ እዚህ ማጫወት ይችላሉ!"
       }
     ];
 
-    let items = loadItems();
+    let videos = loadVideos();
 
-    function loadItems() {
+    function loadVideos() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return [...starterVideos];
-        const arr = JSON.parse(saved);
-        return Array.isArray(arr) && arr.length ? arr : [...starterVideos];
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...defaultVideos];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultVideos];
       } catch {
-        return [...starterVideos];
+        return [...defaultVideos];
       }
     }
 
-    function saveItems() {
-      const clean = items.map(v => ({
+    function persistVideos() {
+      const serializable = videos.map(v => ({
         id: v.id,
         title: v.title,
         platform: v.platform,
         url: v.isLocal ? "" : v.url,
         desc: v.desc,
         isLocal: Boolean(v.isLocal),
-        fileName: v.fileName || ""
+        fileName: v.fileName || "",
+        likes: v.likes || 48
       }));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
     }
 
-    function onFilePicked(e) {
-      const file = e.target.files && e.target.files[0];
+    function handleFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) {
-        pickedUrl = "";
-        pickedName = "";
-        document.getElementById("fileLabel").textContent = "ፋይል አልተመረጠም";
+        pickedBlobUrl = "";
+        pickedFileName = "";
+        document.getElementById("fileStatus").textContent = "ምንም ፋይል አልተመረጠም";
         return;
       }
-      if (pickedUrl) URL.revokeObjectURL(pickedUrl);
-      pickedUrl = URL.createObjectURL(file);
-      pickedName = file.name;
-      document.getElementById("fileLabel").textContent = "የተመረጠ: " + file.name;
-      document.getElementById("platformInput").value = "ጋለሪ";
-      if (!document.getElementById("titleInput").value.trim()) {
-        document.getElementById("titleInput").value = file.name.replace(/\.[^/.]+$/, "");
+      if (pickedBlobUrl) URL.revokeObjectURL(pickedBlobUrl);
+      pickedBlobUrl = URL.createObjectURL(file);
+      pickedFileName = file.name;
+      document.getElementById("fileStatus").textContent = "የተመረጠ ፋይል: " + file.name;
+      document.getElementById("vidPlatform").value = "ጋለሪ";
+      if (!document.getElementById("vidTitle").value.trim()) {
+        document.getElementById("vidTitle").value = file.name.replace(/\.[^/.]+$/, "");
       }
     }
 
@@ -357,10 +483,10 @@
       if (u.includes("t.me") || u.includes("telegram.me") || u.includes("telegram.org")) return "Telegram";
       if (u.includes("facebook.com") || u.includes("fb.watch") || u.includes("fb.com")) return "Facebook";
       if (u.includes("x.com") || u.includes("twitter.com")) return "X";
-      return "ሌላ";
+      return "ሌላ / MP4";
     }
 
-    function getYouTubeId(url) {
+    function extractYouTubeId(url) {
       try {
         const parsed = new URL(url);
         if (parsed.hostname.includes("youtu.be")) {
@@ -370,172 +496,211 @@
           return parsed.searchParams.get("v");
         }
         const parts = parsed.pathname.split("/").filter(Boolean);
-        const i = parts.findIndex(p => p === "shorts" || p === "embed" || p === "live");
-        if (i !== -1 && parts[i + 1]) return parts[i + 1];
+        const idx = parts.findIndex(p => p === "shorts" || p === "embed" || p === "live");
+        if (idx !== -1 && parts[idx + 1]) return parts[idx + 1];
       } catch {}
       return null;
     }
 
-    function openModal() {
-      document.getElementById("modalBg").classList.add("open");
-    }
+    function playVideo(id) {
+      const item = videos.find(v => v.id === id);
+      if (!item) return;
 
-    function closeModal() {
-      document.getElementById("modalBg").classList.remove("open");
-    }
+      const frame = document.getElementById("playerFrame");
+      document.getElementById("nowPlayingTitle").textContent = item.title;
+      document.getElementById("nowPlayingDesc").textContent = item.desc || "";
 
-    function addVideo() {
-      const title = document.getElementById("titleInput").value.trim();
-      const chosen = document.getElementById("platformInput").value;
-      const url = document.getElementById("urlInput").value.trim();
-      const desc = document.getElementById("descInput").value.trim();
-      const isLocal = Boolean(pickedUrl);
-
-      if (!title || (!url && !isLocal)) {
-        alert("እባክዎ ርዕስ እና ሊንክ ያስገቡ ወይም ከጋለሪ ቪዲዮ ይምረጡ።");
-        return;
-      }
-
-      const id = "v-" + Date.now();
-      const platform = detectPlatform(url, chosen, isLocal);
-
-      if (isLocal) {
-        tempGalleryUrls[id] = pickedUrl;
-      }
-
-      const newVid = {
-        id,
-        title,
-        platform,
-        url: isLocal ? pickedUrl : url,
-        desc: isLocal ? (desc || ("ከጋለሪ: " + pickedName)) : desc,
-        isLocal,
-        fileName: pickedName
-      };
-
-      items.unshift(newVid);
-      saveItems();
-      renderList();
-      playItem(id);
-
-      pickedUrl = "";
-      pickedName = "";
-      document.getElementById("fileInput").value = "";
-      document.getElementById("fileLabel").textContent = "ፋይል አልተመረጠም";
-      document.getElementById("titleInput").value = "";
-      document.getElementById("urlInput").value = "";
-      document.getElementById("descInput").value = "";
-      document.getElementById("platformInput").value = "Auto";
-      closeModal();
-    }
-
-    function playItem(id) {
-      const v = items.find(x => x.id === id);
-      if (!v) return;
-
-      const area = document.getElementById("playerArea");
-      document.getElementById("nowTitle").textContent = v.title;
-      document.getElementById("nowDesc").textContent = v.desc || "";
-
-      if (v.isLocal || v.platform === "ጋለሪ") {
-        const src = tempGalleryUrls[v.id] || v.url;
-        if (src) {
-          area.innerHTML = `<video src="${escAttr(src)}" controls autoplay playsinline></video>`;
+      if (item.isLocal || item.platform === "ጋለሪ") {
+        const localSrc = sessionGalleryUrls[item.id] || item.url;
+        if (localSrc) {
+          frame.innerHTML = `<video src="${escapeAttr(localSrc)}" controls autoplay playsinline style="width:100%; height:100%; border-radius:14px;"></video>`;
         } else {
-          area.innerHTML = `<div class="ext-msg"><p>ገጹ ስለታደሰ የጋለሪ ፋይሉ ተቋርጧል። እባክዎ ድጋሚ ከጋለሪ ይምረጡት።</p></div>`;
+          frame.innerHTML = `
+            <div class="external-box">
+              <span class="badge">ጋለሪ</span>
+              <p>ይህ የጋለሪ ፋይል ጊዜያዊ ስለሆነ ሊንኩ ተቋርጧል። እባክዎ በ «+ ቪዲዮ ጨምር» ድጋሚ ይምረጡት።</p>
+            </div>
+          `;
         }
+        frame.scrollIntoView({ behavior: "smooth", block: "nearest" });
         return;
       }
 
-      const ytId = v.platform === "YouTube" ? getYouTubeId(v.url) : null;
-      const isMp4 = /\.(mp4|webm|ogg)(\?.*)?$/i.test(v.url);
+      const ytId = item.platform === "YouTube" ? extractYouTubeId(item.url) : null;
+      const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(item.url);
 
       if (ytId) {
-        area.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
-      } else if (isMp4) {
-        area.innerHTML = `<video src="${escAttr(v.url)}" controls autoplay playsinline></video>`;
+        frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      } else if (isDirectVideo) {
+        frame.innerHTML = `<video src="${escapeAttr(item.url)}" controls autoplay playsinline></video>`;
       } else {
-        area.innerHTML = `
-          <div class="ext-msg">
-            <div><strong>${escHtml(v.platform)}</strong></div>
-            <p style="color: #cbd5e1; margin-top: 6px;">ይህን ሊንክ በቀጥታ በ ${escHtml(v.platform)} ይክፈቱ፦</p>
-            <a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer">ክፈት ↗</a>
+        frame.innerHTML = `
+          <div class="external-box">
+            <span class="badge">${escapeHtml(item.platform)}</span>
+            <p>ይህ ቪዲዮ በ <strong>${escapeHtml(item.platform)}</strong> ላይ በቀጥታ እንዲከፈት ተዘጋጅቷል።</p>
+            <a class="btn-gold" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              በ ${escapeHtml(item.platform)} ክፈት ↗
+            </a>
           </div>
         `;
       }
+      frame.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function removeItem(id) {
-      if (tempGalleryUrls[id]) {
-        URL.revokeObjectURL(tempGalleryUrls[id]);
-        delete tempGalleryUrls[id];
+    function openModal() {
+      document.getElementById("addModal").classList.add("open");
+      document.getElementById("vidTitle").focus();
+    }
+
+    function closeModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function saveVideo() {
+      const title = document.getElementById("vidTitle").value.trim();
+      const chosenPlat = document.getElementById("vidPlatform").value;
+      const url = document.getElementById("vidUrl").value.trim();
+      const desc = document.getElementById("vidDesc").value.trim();
+      const isLocal = Boolean(pickedBlobUrl);
+
+      if (!title || (!url && !isLocal)) {
+        alert("እባክዎ የቪዲዮውን ርዕስ እና ሊንክ ያስገቡ ወይም ከጋለሪ ቪዲዮ ይምረጡ።");
+        return;
       }
-      items = items.filter(x => x.id !== id);
-      saveItems();
-      renderList();
+
+      const id = "vid-" + Date.now();
+      const platform = detectPlatform(url, chosenPlat, isLocal);
+
+      if (isLocal) {
+        sessionGalleryUrls[id] = pickedBlobUrl;
+      }
+
+      const newItem = {
+        id,
+        title,
+        platform,
+        url: isLocal ? pickedBlobUrl : url,
+        desc: isLocal ? (desc || ("ከጋለሪ የተመረጠ: " + pickedFileName)) : desc,
+        isLocal,
+        fileName: pickedFileName,
+        likes: 0
+      };
+
+      videos.unshift(newItem);
+      persistVideos();
+      renderVideos();
+      playVideo(newItem.id);
+
+      pickedBlobUrl = "";
+      pickedFileName = "";
+      document.getElementById("vidFile").value = "";
+      document.getElementById("fileStatus").textContent = "ምንም ፋይል አልተመረጠም";
+      document.getElementById("vidTitle").value = "";
+      document.getElementById("vidUrl").value = "";
+      document.getElementById("vidDesc").value = "";
+      document.getElementById("vidPlatform").value = "Auto";
+      closeModal();
     }
 
-    function copyList() {
-      const text = JSON.stringify(items, null, 2);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => alert("ዝርዝሩ ተቀድቷል!"));
+    function deleteVideo(id) {
+      if (sessionGalleryUrls[id]) {
+        URL.revokeObjectURL(sessionGalleryUrls[id]);
+        delete sessionGalleryUrls[id];
+      }
+      videos = videos.filter(v => v.id !== id);
+      persistVideos();
+      renderVideos();
+    }
+
+    function toggleLike(id) {
+      const v = videos.find(item => item.id === id);
+      if (v) {
+        v.likes = (v.likes || 0) + 1;
+        persistVideos();
+        renderVideos();
+      }
+    }
+
+    function shareItem(title, url) {
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(() => {});
       } else {
-        prompt("ዝርዝር (Copy ያድርጉ):", text);
+        alert("የቪዲዮው ሊንክ: " + url);
       }
     }
 
-    function escHtml(s) {
-      return String(s || "")
+    function exportData() {
+      const text = JSON.stringify(videos, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("ዝርዝሩ ተቀድቷል!")).catch(() => prompt("ኮድ (Copy ያድርጉ):", text));
+      } else {
+        prompt("ኮድ (Copy ያድርጉ):", text);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function escAttr(s) {
-      return String(s || "").replace(/"/g, "&quot;");
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
     }
 
-    function renderList() {
-      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
-      const box = document.getElementById("videoList");
+    function renderVideos() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const grid = document.getElementById("videoGrid");
 
-      const list = items.filter(v =>
+      const filtered = videos.filter(v =>
         !q ||
         (v.title || "").toLowerCase().includes(q) ||
         (v.desc || "").toLowerCase().includes(q) ||
         (v.platform || "").toLowerCase().includes(q)
       );
 
-      if (!list.length) {
-        box.innerHTML = `<p style="color: #94a3b8;">ምንም ቪዲዮ አልተገኘም።</p>`;
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--muted); text-align:center; padding: 20px;">ምንም ቪዲዮ አልተገኘም።</p>`;
         return;
       }
 
-      box.innerHTML = list
+      grid.innerHTML = filtered
         .map(v => {
-          const extBtn = v.url && !v.isLocal
-            ? `<a href="${escAttr(v.url)}" target="_blank" rel="noopener noreferrer">ክፈት ↗</a>`
+          const openBtn = v.url && !v.isLocal
+            ? `<a class="btn-ghost" href="${escapeAttr(v.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; padding: 6px 12px; font-size: 0.8rem; border-radius:8px;">ክፈት ↗</a>`
             : "";
           return `
-            <div class="video-card">
-              <div>
-                <span class="tag">${escHtml(v.platform)}</span>
-                <div class="video-title">${escHtml(v.title)}</div>
-                <div class="video-desc">${escHtml(v.desc || "")}</div>
+          <article class="video-card">
+            <div class="badge-row">
+              <span class="badge" style="background:${v.platform === 'YouTube'?'rgba(239, 68, 68, 0.1)':v.platform==='Telegram'?'rgba(59, 130, 246, 0.1)':v.platform==='TikTok'?'rgba(236, 72, 153, 0.1)':'rgba(245, 158, 11, 0.12)'}">${escapeHtml(v.platform)}</span>
+              <span class="meta-tag">● የናሙና ቅድመ-እይታ</span>
+            </div>
+            
+            <div>
+              <h3 class="video-title" style="cursor:pointer;" onclick="playVideo('${escapeAttr(v.id)}')">${escapeHtml(v.title)}</h3>
+              <p class="video-desc" style="margin-top: 6px;">${escapeHtml(v.desc || "")}</p>
+            </div>
+
+            <div class="card-footer">
+              <div class="stats">
+                <button class="stat-btn" onclick="toggleLike('${escapeAttr(v.id)}')">♡ ${v.likes || 0}</button>
+                <button class="stat-btn" onclick="shareItem('${escapeAttr(v.title)}', '${escapeAttr(v.url)}')">🔗 አጋራ</button>
               </div>
-              <div class="card-btns">
-                <button onclick="playItem('${escAttr(v.id)}')">አጫውት</button>
-                ${extBtn}
-                <button class="secondary" onclick="removeItem('${escAttr(v.id)}')">አጥፋ</button>
+              <div class="btn-action-row">
+                <button class="btn-gold" style="padding: 6px 14px; font-size: 0.82rem; border-radius:8px;" onclick="playVideo('${escapeAttr(v.id)}')">▶ አጫውት</button>
+                ${openBtn}
+                <button class="btn-ghost" style="padding: 6px 10px; font-size: 0.8rem; border-radius:8px; border-color: rgba(239, 68, 68, 0.3); color:#fca5a5;" onclick="deleteVideo('${escapeAttr(v.id)}')">አጥፋ</button>
               </div>
             </div>
-          `;
+          </article>
+        `;
         })
         .join("");
     }
 
-    renderList();
+    renderVideos();
   </script>
 </body>
 </html>
