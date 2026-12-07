@@ -1,455 +1,665 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>የእኔ ቪዲዮ ገጽ - የራስዎ የቪዲዮ መድረክ</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የእኔ ቪዲዮ ገጽ</title>
   <style>
     :root {
-      --bg-dark: #0b1120;
-      --card-dark: #151e32;
-      --card-inner: #0f172a;
+      --bg: #0b0d12;
+      --card: #141822;
+      --card-2: #1c2230;
       --gold: #f59e0b;
-      --gold-hover: #d97706;
-      --text-light: #f8fafc;
-      --text-dim: #94a3b8;
-      --border-color: #26324d;
+      --gold-2: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #262e40;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       padding-bottom: 60px;
+      line-height: 1.5;
     }
-    .app-container {
-      max-width: 540px;
-      margin: 0 auto;
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 24, 34, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
     }
-    /* Header */
-    .top-bar {
+
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
     }
-    .logo-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      background: #1e293b;
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0b0d12;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .page-title {
-      font-size: 1.35rem;
-      font-weight: bold;
-      outline: none;
-      border-bottom: 1px dashed transparent;
-      padding-bottom: 2px;
-    }
-    .page-title:focus {
-      border-bottom-color: var(--gold);
-    }
-    .edit-icon {
-      color: var(--text-dim);
+      font-weight: 800;
       font-size: 1rem;
-      cursor: pointer;
     }
-    /* Add Button & Search */
-    .btn-gold {
-      background-color: var(--gold);
-      color: #0b1120;
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-2);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
       border: none;
-      padding: 11px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0b0d12;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      display: inline-flex;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .platform-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      color: #0b0d12;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .player-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05070a;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      margin-bottom: 12px;
     }
-    .btn-gold:hover {
-      background-color: var(--gold-hover);
-    }
-    .search-box {
-      margin: 16px 0 20px;
-      position: relative;
-    }
-    .search-box input {
+
+    .player-frame iframe,
+    .player-frame video {
       width: 100%;
-      background-color: var(--card-dark);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px 16px 12px 40px;
-      color: var(--text-light);
-      font-size: 0.95rem;
-      outline: none;
+      height: 100%;
+      border: none;
     }
-    .search-box span {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-dim);
+
+    .external-box {
+      text-align: center;
+      padding: 20px;
     }
-    /* Modal Form */
-    .modal-overlay {
-      display: none;
+
+    .external-box p {
+      color: var(--muted);
+      margin: 8px 0 14px;
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-2);
+      margin-bottom: 6px;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .video-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .link-btn {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--gold-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+    }
+
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.75);
-      z-index: 100;
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 100;
     }
-    .modal-overlay.active {
-      display: flex;
-    }
-    .modal-card {
-      background: var(--card-dark);
-      border: 1px solid var(--border-color);
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
       width: 100%;
-      max-width: 440px;
-      display: grid;
-      gap: 12px;
-    }
-    .modal-card h3 {
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .modal-card input, .modal-card textarea {
-      width: 100%;
-      background: var(--card-inner);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 11px;
-      color: var(--text-light);
-      font-size: 0.95rem;
-    }
-    .file-pick {
-      display: block;
-      text-align: center;
-      padding: 12px;
-      border: 1px dashed var(--gold);
-      border-radius: 10px;
-      color: var(--gold);
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.9rem;
-    }
-    /* Video Card */
-    .video-card {
-      background-color: var(--card-dark);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .hero-screen {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      padding: 28px 18px;
-      text-align: center;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .play-badge {
-      width: 54px;
-      height: 38px;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 1.1rem;
-      margin-bottom: 14px;
-    }
-    .hero-screen h2 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-    .hero-screen p {
-      color: var(--text-dim);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-    .media-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      display: block;
-      border: none;
-    }
-    .card-body {
+      max-width: 460px;
       padding: 18px;
-    }
-    .meta-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.82rem;
+      flex-direction: column;
+      gap: 11px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .tag-pill {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--gold);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-    .status-dot {
-      color: var(--gold);
-    }
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-    .card-desc {
-      color: var(--text-dim);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-top: 1px solid var(--border-color);
-      padding-top: 14px;
-    }
-    .action-group {
-      display: flex;
-      gap: 8px;
-    }
-    .pill-btn {
-      background: var(--card-inner);
-      border: 1px solid var(--border-color);
-      color: var(--text-light);
-      padding: 7px 12px;
+
+    .modal h3 { color: var(--gold-2); font-size: 1.1rem; }
+
+    .modal input,
+    .modal textarea,
+    .modal select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .link-gold {
-      color: var(--gold);
-      background: none;
-      border: none;
-      font-weight: bold;
+      font-family: inherit;
       font-size: 0.9rem;
-      cursor: pointer;
+    }
+
+    .file-box {
+      border: 1px dashed var(--gold);
+      background: rgba(245, 158, 11, 0.06);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .file-status {
+      margin-top: 6px;
+      color: var(--gold-2);
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <div class="top-bar">
-      <div class="logo-box">▶</div>
-      <div id="pageTitle" class="page-title" contenteditable="true">የእኔ ቪዲዮ ገጽ</div>
-      <span class="edit-icon" onclick="document.getElementById('pageTitle').focus()">✎</span>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">▶</div>
+      <div class="brand-title">የእኔ ቪዲዮ ገጽ</div>
+    </div>
+    <div class="actions">
+      <button class="btn-gold" onclick="openModal()">+ ቪዲዮ ጨምር</button>
+      <button class="btn-ghost" onclick="exportData()">ዝርዝር ቅዳ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="በርዕስ፣ በመግለጫ ወይም በፕላትፎርም (ጋለሪ, YouTube, TikTok, Telegram, Facebook, X) ይፈልጉ..."
+      oninput="renderVideos()"
+    />
+
+    <div class="platform-filters" id="platformFilters">
+      <button class="chip active" data-platform="ALL" onclick="setPlatform('ALL', this)">ሁሉም</button>
+      <button class="chip" data-platform="ጋለሪ" onclick="setPlatform('ጋለሪ', this)">ጋለሪ</button>
+      <button class="chip" data-platform="YouTube" onclick="setPlatform('YouTube', this)">YouTube</button>
+      <button class="chip" data-platform="TikTok" onclick="setPlatform('TikTok', this)">TikTok</button>
+      <button class="chip" data-platform="Telegram" onclick="setPlatform('Telegram', this)">Telegram</button>
+      <button class="chip" data-platform="Facebook" onclick="setPlatform('Facebook', this)">Facebook</button>
+      <button class="chip" data-platform="X" onclick="setPlatform('X', this)">X</button>
+      <button class="chip" data-platform="ሌላ / MP4" onclick="setPlatform('ሌላ / MP4', this)">ሌላ / MP4</button>
     </div>
 
-    <button class="btn-gold" onclick="openModal()">+ ቪዲዮ ጨምር</button>
+    <section class="player-panel">
+      <div class="player-frame" id="playerFrame">
+        <div class="external-box">
+          <strong style="color: var(--gold-2);">ቪዲዮ ለማጫወት ከታች ካሉት ካርዶች አንዱን ይንኩ</strong>
+          <p>ከጋለሪ የተመረጠ ቪዲዮ እና YouTube በቀጥታ እዚህ ይጫወታሉ፤ TikTok፣ Telegram፣ Facebook እና X ሊንኮች በአንድ ንክኪ ይከፈታሉ።</p>
+        </div>
+      </div>
+      <div id="nowPlayingTitle" style="font-weight: 700; font-size: 1rem;"></div>
+      <div id="nowPlayingDesc" style="color: var(--muted); font-size: 0.88rem; margin-top: 3px;"></div>
+    </section>
 
-    <div class="search-box">
-      <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="ቪዲዮ ይፈልጉ..." oninput="renderVideos()">
-    </div>
+    <section class="grid" id="videoGrid"></section>
+  </main>
 
-    <div id="feedContainer"></div>
-  </div>
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>+ አዲስ ቪዲዮ ጨምር</h3>
+      <input type="text" id="vidTitle" placeholder="የቪዲዮ ርዕስ (ግዴታ)" />
+      <select id="vidPlatform">
+        <option value="Auto">ፕላትፎርም (በራስ-ሰር ይለይ)</option>
+        <option value="ጋለሪ">ጋለሪ (ከስልክ ፋይል)</option>
+        <option value="YouTube">YouTube</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Telegram">Telegram</option>
+        <option value="Facebook">Facebook</option>
+        <option value="X">X (Twitter)</option>
+        <option value="ሌላ / MP4">ሌላ / MP4</option>
+      </select>
+      <input type="url" id="vidUrl" placeholder="ሊንክ ያስገቡ (YouTube, TikTok, t.me, Facebook, X, .mp4)" />
 
-  <!-- Add Video Modal -->
-  <div class="modal-overlay" id="addModal">
-    <div class="modal-card">
-      <h3>+ አዲስ ቪዲዮ ጫን</h3>
-      <input type="text" id="inCategory" placeholder="ምድብ (ለምሳሌ፦ ተከታታይ ታሪኮች)">
-      <input type="text" id="inTitle" placeholder="የቪዲዮ ርዕስ በአማርኛ...">
-      <textarea id="inDesc" rows="2" placeholder="አጭር መግለጫ..."></textarea>
-      <input type="text" id="inYoutube" placeholder="የYouTube ሊንክ ያስገቡ...">
-      <label class="file-pick" for="inFile">📱 ወይም ከስልክዎ ቪዲዮ ይምረጡ</label>
-      <input type="file" id="inFile" accept="video/*" style="display:none" onchange="handleFileSelect(event)">
-      <div id="fileStatus" style="font-size:0.82rem; color:#f59e0b;"></div>
-      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
-        <button class="pill-btn" onclick="closeModal()">ዝጋ</button>
+      <div class="file-box">
+        <div style="margin-bottom: 6px; font-weight: 600; color: var(--gold-2);">ወይም ከስልክ ጋለሪ ቪዲዮ ይምረጡ፦</div>
+        <input type="file" id="vidFile" accept="video/*" onchange="handleFileSelect(event)" />
+        <div class="file-status" id="fileStatus">ምንም ፋይል አልተመረጠም</div>
+      </div>
+
+      <textarea id="vidDesc" rows="2" placeholder="አጭር መግለጫ (አማራጭ)"></textarea>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeModal()">ሰርዝ</button>
         <button class="btn-gold" onclick="saveVideo()">አስቀምጥ</button>
       </div>
     </div>
   </div>
 
   <script>
-    let selectedBlobUrl = "";
-    let selectedFileName = "";
+    const STORAGE_KEY = "my_amharic_video_hub_v3";
+    const sessionGalleryUrls = {};
 
-    const defaultPosts = [
+    let pickedBlobUrl = "";
+    let pickedFileName = "";
+
+    const defaultVideos = [
       {
-        id: 1,
-        category: "ተከታታይ ታሪኮች",
-        status: "● የናሙና ቅድመ-እይታ",
+        id: "sample-1",
         title: "የጥንት ታሪክ እና ጥበብ - ክፍል 1",
-        desc: "በዚህ ቪዲዮ ስለ ታሪካዊ ቅርሶች እና አስደናቂ ትረካዎች በጥልቀት እንመለከታለን። የራስዎን ቪዲዮ ለመጨመር ከላይ ያለውን «+ ቪዲዮ ጨምር» ቁልፍ ይጫኑ።",
-        likes: 48,
-        type: "sample",
-        src: ""
+        platform: "YouTube",
+        url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+        desc: "የናሙና ቪዲዮ — ከጋለሪ ቪዲዮ መምረጥ ወይም ሊንክ ማስገባት ይችላሉ።"
       }
     ];
 
-    let posts = JSON.parse(localStorage.getItem('amharicVideoPosts')) || defaultPosts;
+    let videos = loadVideos();
+    let activePlatform = "ALL";
 
-    function openModal() {
-      document.getElementById('addModal').classList.add('active');
-    }
-    function closeModal() {
-      document.getElementById('addModal').classList.remove('active');
-      selectedBlobUrl = "";
-      selectedFileName = "";
-      document.getElementById('fileStatus').textContent = "";
+    function loadVideos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...defaultVideos];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultVideos];
+      } catch {
+        return [...defaultVideos];
+      }
     }
 
-    function handleFileSelect(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      selectedBlobUrl = URL.createObjectURL(file);
-      selectedFileName = file.name;
-      document.getElementById('fileStatus').textContent = "ተመርጧል፦ " + file.name;
+    function persistVideos() {
+      const serializable = videos.map(v => ({
+        id: v.id,
+        title: v.title,
+        platform: v.platform,
+        url: v.isLocal ? "" : v.url,
+        desc: v.desc,
+        isLocal: Boolean(v.isLocal),
+        fileName: v.fileName || ""
+      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        pickedBlobUrl = "";
+        pickedFileName = "";
+        document.getElementById("fileStatus").textContent = "ምንም ፋይል አልተመረጠም";
+        return;
+      }
+      if (pickedBlobUrl) {
+        URL.revokeObjectURL(pickedBlobUrl);
+      }
+      pickedBlobUrl = URL.createObjectURL(file);
+      pickedFileName = file.name;
+      document.getElementById("fileStatus").textContent = "የተመረጠ ፋይል: " + file.name;
+      document.getElementById("vidPlatform").value = "ጋለሪ";
+      if (!document.getElementById("vidTitle").value.trim()) {
+        document.getElementById("vidTitle").value = file.name.replace(/\.[^/.]+$/, "");
+      }
+    }
+
+    function detectPlatform(url, chosen, isLocal) {
+      if (isLocal || chosen === "ጋለሪ") return "ጋለሪ";
+      if (chosen && chosen !== "Auto") return chosen;
+      const u = (url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("tiktok.com")) return "TikTok";
+      if (u.includes("t.me") || u.includes("telegram.me") || u.includes("telegram.org")) return "Telegram";
+      if (u.includes("facebook.com") || u.includes("fb.watch") || u.includes("fb.com")) return "Facebook";
+      if (u.includes("x.com") || u.includes("twitter.com")) return "X";
+      return "ሌላ / MP4";
     }
 
     function extractYouTubeId(url) {
-      const m = url.trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-      if (m) return m[1];
-      if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return url.trim();
-      return "";
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname.includes("youtu.be")) {
+          return parsed.pathname.replace("/", "").split("/")[0];
+        }
+        if (parsed.searchParams.get("v")) {
+          return parsed.searchParams.get("v");
+        }
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        const idx = parts.findIndex(p => p === "shorts" || p === "embed" || p === "live");
+        if (idx !== -1 && parts[idx + 1]) return parts[idx + 1];
+      } catch {}
+      return null;
     }
 
-    function saveVideo() {
-      const category = document.getElementById('inCategory').value.trim() || "አዲስ ቪዲዮ";
-      const title = document.getElementById('inTitle').value.trim() || selectedFileName || "ያልተሰየመ ቪዲዮ";
-      const desc = document.getElementById('inDesc').value.trim() || "በቻናሉ ባለቤት የቀረበ ቪዲዮ።";
-      const ytRaw = document.getElementById('inYoutube').value.trim();
-      const ytId = extractYouTubeId(ytRaw);
-
-      if (!ytId && !selectedBlobUrl) {
-        alert("እባክዎ የYouTube ሊንክ ያስገቡ ወይም ከስልክዎ ቪዲዮ ይምረጡ!");
-        return;
-      }
-
-      const newPost = {
-        id: Date.now(),
-        category,
-        status: ytId ? "● YouTube ቪዲዮ" : "● ከስልክ የተመረጠ",
-        title,
-        desc,
-        likes: 1,
-        type: ytId ? "youtube" : "local",
-        src: ytId ? "https://www.youtube.com/embed/" + ytId : selectedBlobUrl
-      };
-
-      posts.unshift(newPost);
-      if (ytId) {
-        const persistable = posts.filter(p => p.type !== 'local');
-        localStorage.setItem('amharicVideoPosts', JSON.stringify(persistable));
-      }
-
-      document.getElementById('inCategory').value = "";
-      document.getElementById('inTitle').value = "";
-      document.getElementById('inDesc').value = "";
-      document.getElementById('inYoutube').value = "";
-      closeModal();
+    function setPlatform(plat, el) {
+      activePlatform = plat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
       renderVideos();
     }
 
-    function likePost(id) {
-      const item = posts.find(p => p.id === id);
-      if (item) {
-        item.likes += 1;
-        renderVideos();
+    function playVideo(id) {
+      const item = videos.find(v => v.id === id);
+      if (!item) return;
+
+      const frame = document.getElementById("playerFrame");
+      document.getElementById("nowPlayingTitle").textContent = item.title;
+      document.getElementById("nowPlayingDesc").textContent = item.desc || "";
+
+      if (item.isLocal || item.platform === "ጋለሪ") {
+        const localSrc = sessionGalleryUrls[item.id] || item.url;
+        if (localSrc) {
+          frame.innerHTML = `<video src="${escapeAttr(localSrc)}" controls autoplay playsinline></video>`;
+        } else {
+          frame.innerHTML = `
+            <div class="external-box">
+              <span class="badge">ጋለሪ</span>
+              <p>ገጹ ስለታደሰ ወይም ስለተዘጋ ይህ የጋለሪ ፋይል ጊዜያዊ ሊንክ ተቋርጧል። እባክዎ በ «+ ቪዲዮ ጨምር» ድጋሚ ይምረጡት።</p>
+            </div>
+          `;
+        }
+        frame.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      const ytId = item.platform === "YouTube" ? extractYouTubeId(item.url) : null;
+      const isDirectVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(item.url);
+
+      if (ytId) {
+        frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      } else if (isDirectVideo) {
+        frame.innerHTML = `<video src="${escapeAttr(item.url)}" controls autoplay playsinline></video>`;
+      } else {
+        frame.innerHTML = `
+          <div class="external-box">
+            <span class="badge">${escapeHtml(item.platform)}</span>
+            <p>ይህ ሊንክ በ <strong>${escapeHtml(item.platform)}</strong> ላይ በቀጥታ እንዲከፈት ተዘጋጅቷል።</p>
+            <a class="link-btn" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">
+              በ ${escapeHtml(item.platform)} ክፈት ↗
+            </a>
+          </div>
+        `;
+      }
+      frame.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function openModal() {
+      document.getElementById("addModal").classList.add("open");
+      document.getElementById("vidTitle").focus();
+    }
+
+    function closeModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function saveVideo() {
+      const title = document.getElementById("vidTitle").value.trim();
+      const chosenPlat = document.getElementById("vidPlatform").value;
+      const url = document.getElementById("vidUrl").value.trim();
+      const desc = document.getElementById("vidDesc").value.trim();
+      const isLocal = Boolean(pickedBlobUrl);
+
+      if (!title || (!url && !isLocal)) {
+        alert("እባክዎ የቪዲዮውን ርዕስ እና ሊንክ ያስገቡ ወይም ከጋለሪ ቪዲዮ ይምረጡ።");
+        return;
+      }
+
+      const id = "vid-" + Date.now();
+      const platform = detectPlatform(url, chosenPlat, isLocal);
+
+      if (isLocal) {
+        sessionGalleryUrls[id] = pickedBlobUrl;
+      }
+
+      const newItem = {
+        id,
+        title,
+        platform,
+        url: isLocal ? pickedBlobUrl : url,
+        desc: isLocal ? (desc || ("ከጋለሪ የተመረጠ: " + pickedFileName)) : desc,
+        isLocal,
+        fileName: pickedFileName
+      };
+
+      videos.unshift(newItem);
+      persistVideos();
+      renderVideos();
+      playVideo(newItem.id);
+
+      pickedBlobUrl = "";
+      pickedFileName = "";
+      document.getElementById("vidFile").value = "";
+      document.getElementById("fileStatus").textContent = "ምንም ፋይል አልተመረጠም";
+      document.getElementById("vidTitle").value = "";
+      document.getElementById("vidUrl").value = "";
+      document.getElementById("vidDesc").value = "";
+      document.getElementById("vidPlatform").value = "Auto";
+      closeModal();
+    }
+
+    function deleteVideo(id) {
+      if (sessionGalleryUrls[id]) {
+        URL.revokeObjectURL(sessionGalleryUrls[id]);
+        delete sessionGalleryUrls[id];
+      }
+      videos = videos.filter(v => v.id !== id);
+      persistVideos();
+      renderVideos();
+    }
+
+    function exportData() {
+      const text = JSON.stringify(videos, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert("የቪዲዮ ዝርዝሩ ኮድ ተቀድቷል!");
+        }).catch(() => prompt("የቪዲዮ ዝርዝር ኮድ (Copy ያድርጉ):", text));
+      } else {
+        prompt("የቪዲዮ ዝርዝር ኮድ (Copy ያድርጉ):", text);
       }
     }
 
-    function sharePost(title) {
-      const url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title, url }).catch(() => {});
-      } else {
-        navigator.clipboard?.writeText(url);
-        alert("የገጹ ሊንክ ተቀድቷል (Copied)!");
-      }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
     }
 
     function renderVideos() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const container = document.getElementById('feedContainer');
-      container.innerHTML = "";
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const grid = document.getElementById("videoGrid");
 
-      posts
-        .filter(p => p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query))
-        .forEach(post => {
-          const card = document.createElement('div');
-          card.className = 'video-card';
+      const filtered = videos.filter(v => {
+        const platOk = activePlatform === "ALL" || v.platform === activePlatform;
+        const textOk =
+          !q ||
+          (v.title || "").toLowerCase().includes(q) ||
+          (v.desc || "").toLowerCase().includes(q) ||
+          (v.platform || "").toLowerCase().includes(q);
+        return platOk && textOk;
+      });
 
-          let topSection = "";
-          if (post.type === "sample") {
-            topSection = `
-              <div class="hero-screen">
-                <div class="play-badge">▶</div>
-                <h2>${post.title}</h2>
-                <p>ይህ የናሙና ቪዲዮ ነው። የራስዎን ቪዲዮ ከስልክዎ መርጠው ወይም የYouTube ሊንክ አስገብተው በቀጥታ እዚህ ማጫወት ይችላሉ!</p>
-                <button class="btn-gold" onclick="openModal()">+ የራስዎን ቪዲዮ አሁን ይጫኑ</button>
-              </div>
-            `;
-          } else if (post.type === "youtube") {
-            topSection = `<iframe class="media-frame" src="${post.src}" allowfullscreen></iframe>`;
-          } else {
-            topSection = `<video class="media-frame" src="${post.src}" controls playsinline></video>`;
-          }
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--muted);">ምንም ቪዲዮ አልተገኘም።</p>`;
+        return;
+      }
 
-          card.innerHTML = `
-            ${topSection}
-            <div class="card-body">
-              <div class="meta-row">
-                <span class="tag-pill">${post.category}</span>
-                <span class="status-dot">${post.status}</span>
-              </div>
-              <div class="card-title">${post.title}</div>
-              <div class="card-desc">${post.desc}</div>
-              <div class="card-footer">
-                <div class="action-group">
-                  <button class="pill-btn" onclick="likePost(${post.id})">♡ ${post.likes}</button>
-                  <button class="pill-btn" onclick="sharePost('${post.title.replace(/'/g, "")}')">🔗 አጋራ</button>
-                </div>
-                <button class="link-gold" onclick="openModal()">+ አዲስ ቪዲዮ ጫን</button>
-              </div>
+      grid.innerHTML = filtered
+        .map(v => {
+          const openBtn = v.url && !v.isLocal
+            ? `<a class="link-btn" href="${escapeAttr(v.url)}" target="_blank" rel="noopener noreferrer">ክፈት ↗</a>`
+            : "";
+          return `
+          <article class="video-card">
+            <div>
+              <span class="badge">${escapeHtml(v.platform)}</span>
+              <h3 class="video-title">${escapeHtml(v.title)}</h3>
+              <p class="video-desc">${escapeHtml(v.desc || "")}</p>
             </div>
-          `;
-          container.appendChild(card);
-        });
+            <div class="card-actions">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="btn-gold" style="padding: 6px 11px; font-size: 0.82rem;" onclick="playVideo('${escapeAttr(v.id)}')">
+                  ▶ አጫውት
+                </button>
+                ${openBtn}
+              </div>
+              <button class="del-btn" onclick="deleteVideo('${escapeAttr(v.id)}')">አጥፋ</button>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
     }
-
-    const titleEl = document.getElementById('pageTitle');
-    if (localStorage.getItem('myAmharicPageTitle')) {
-      titleEl.innerText = localStorage.getItem('myAmharicPageTitle');
-    }
-    titleEl.addEventListener('input', () => {
-      localStorage.setItem('myAmharicPageTitle', titleEl.innerText);
-    });
 
     renderVideos();
   </script>
